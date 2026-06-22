@@ -8,6 +8,7 @@ import { createServer } from "node:http";
 import { Server } from "socket.io";
 import roomRoute from "./routes/room.js";
 import aiRoute from "./routes/ai.js";
+import compileRoute from "./routes/compile.js";
 import path from "node:path";
 
 dotenv.config();
@@ -109,6 +110,7 @@ app.use(cookieParser());
 app.use("/api/auth", userRoute);
 app.use("/api/room", roomRoute);
 app.use("/api/ai", aiRoute);
+app.use("/api/compile", compileRoute);
 
 let activeMongoUrl = mongoUrl;
 

@@ -3,6 +3,9 @@ import { GoogleGenAI } from "@google/genai";
 
 export const handleAiChat = async (req: Request, res: Response) => {
   try {
+    if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY.trim() === "") {
+      return res.status(400).json({ error: "GEMINI_API_KEY is not defined in backend/.env file." });
+    }
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const { prompt } = req.body;
 
@@ -31,8 +34,8 @@ const stripCodeFences = (text: string) => {
 
 export const handleInlineCompletion = async (req: Request, res: Response) => {
   try {
-    if (!process.env.GEMINI_API_KEY) {
-      return res.status(500).json({ error: "GEMINI_API_KEY is not configured" });
+    if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY.trim() === "") {
+      return res.status(400).json({ error: "GEMINI_API_KEY is not defined in backend/.env file." });
     }
 
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });

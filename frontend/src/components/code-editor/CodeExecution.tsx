@@ -55,6 +55,14 @@ const CodeExecution = ({ code, language, roomId }: CodeExecutionProps) => {
           socket.emit("outputSync", roomId, output);
           socket.emit("errorSync", roomId, error);
         },
+        onError: (err: any) => {
+          const errMsg = err.message || "Failed to execute code";
+          setSharedOutput([]);
+          setSharedError(errMsg);
+
+          socket.emit("outputSync", roomId, []);
+          socket.emit("errorSync", roomId, errMsg);
+        },
       }
     );
   };

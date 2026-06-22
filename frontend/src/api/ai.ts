@@ -20,7 +20,7 @@ const aiDataFetch = async (payload: AiPrompt): Promise<AiResponse> => {
   const data = await res.json();
 
   if (!res.ok) {
-    throw new Error(data.error);
+    throw new Error(data.error || "Failed to communicate with the AI server.");
   }
   return data;
 };

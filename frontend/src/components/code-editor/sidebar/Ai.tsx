@@ -107,6 +107,19 @@ const Ai = ({
           });
           setValue("");
         },
+        onError: (err: any) => {
+          setMessages((prev) => {
+            const updated = [...prev];
+            updated.pop();
+            return [
+              ...updated,
+              {
+                role: "ai",
+                text: `Error: ${err.message || "Failed to generate AI response. Make sure GEMINI_API_KEY is configured in backend/.env."}`,
+              },
+            ];
+          });
+        },
       }
     );
   };
